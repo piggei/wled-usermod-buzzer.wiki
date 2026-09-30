@@ -1,5 +1,3 @@
-# Configuration
-
 Open **Config -> Usermods -> Buzzer**.
 
 ![WLED Buzzer Usermod configuration](images/wled-buzzer-usermod-gui.png)

@@ -1,6 +1,4 @@
-# Built-in sounds
-
-The v0.1.0-rc.8 registry exposes these stable IDs:
+The v0.1.0-rc.9 registry exposes these stable IDs:
 
 | ID | UI label | Intended use |
 |---|---|---|
@@ -54,7 +52,7 @@ Every built-in sound has a non-zero final `gapMs`. `BuzzerEngine` applies that f
 
 This means one-shot playback is unchanged: the sound stops immediately after its final audible note. Repeated playback receives an intentional silent pause between complete executions so that short beeps and longer melodies do not run into each other.
 
-The RC8 inter-execution gaps are:
+The current inter-execution gaps are:
 
 | ID | Final gap |
 |---|---:|

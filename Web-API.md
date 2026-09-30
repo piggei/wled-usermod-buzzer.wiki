@@ -1,5 +1,3 @@
-# Web API
-
 The usermod exposes:
 
 ```text
@@ -73,7 +71,7 @@ Example fields include:
 ```json
 {
   "version":"0.1.0",
-  "build":"rc.8",
+  "build":"rc.9",
   "enabled":true,
   "ready":true,
   "playing":false,

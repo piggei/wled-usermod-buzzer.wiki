@@ -1,5 +1,3 @@
-# Diagnostics
-
 The usermod exposes diagnostics through WLED JSON and through its direct status endpoint.
 
 ## `/json/info`

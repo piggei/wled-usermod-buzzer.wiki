@@ -1,9 +1,7 @@
-# WLED Buzzer Usermod
-
 **WLED Buzzer Usermod** is a standalone sound service for WLED on ESP32-family targets. It supports active and passive buzzers, built-in melodies and notification sounds, direct Web/HTTP control, WLED JSON commands, and a small C++ service API that other usermods can call.
 
-> Current documentation baseline: **v0.1.0-rc.8**
-> RC8 generalizes repeat/loop separation to every built-in sound by assigning each one a non-zero final inter-execution gap. One-shot playback remains audibly unchanged.
+> Current documentation baseline: **v0.1.0-rc.9**
+> RC9 is the final verification candidate before v0.1.0. Runtime behavior is unchanged from RC8. All 15 sounds, active/passive playback, repeat/loop behavior and the real iDotMatrix consumer integration have been qualified during the RC cycle.
 
 ![WLED Buzzer Usermod configuration](images/wled-buzzer-usermod-gui.png)
 

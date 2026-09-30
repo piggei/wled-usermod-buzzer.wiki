@@ -1,5 +1,3 @@
-# C++ integration for other usermods
-
 The public header `WLEDBuzzerService.h` lets another WLED usermod request sounds without knowing the buzzer GPIO, polarity, LEDC channel or playback scheduler.
 
 ## Obtain the service
@@ -74,7 +72,7 @@ This makes the consumer independent of active/passive selection, trigger polarit
 
 ## Optional weak-link consumers
 
-Release 0.1.0 / build rc.8 also exports a small `extern "C"` bridge for consumers that must remain buildable when the Buzzer Usermod is not selected in `custom_usermods`. This avoids including `WLEDBuzzerService.h` from an optional consumer, which can cause PlatformIO Library Dependency Finder to auto-discover and compile a sibling Buzzer repository.
+Release 0.1.0 / build rc.9 also exports a small `extern "C"` bridge for consumers that must remain buildable when the Buzzer Usermod is not selected in `custom_usermods`. This avoids including `WLEDBuzzerService.h` from an optional consumer, which can cause PlatformIO Library Dependency Finder to auto-discover and compile a sibling Buzzer repository.
 
 Exported symbols:
 
@@ -87,3 +85,5 @@ const char* wledBuzzerServiceCurrentSoundId();
 ```
 
 A consumer may declare these symbols with GCC `__attribute__((weak))`, check that the function pointers are non-null, and remain fully linkable when this Usermod is absent. The existing C++ singleton API remains available for consumers that intentionally make the Buzzer Usermod a hard build dependency.
+
+This optional-consumer path has been validated with the real iDotMatrix Usermod integration.

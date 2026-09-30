@@ -1,6 +1,4 @@
-# Testing
-
-The source package `TESTING.md` contains the complete release-validation checklist for **v0.1.0-rc.8**.
+The source package `TESTING.md` contains the complete release-validation checklist for **v0.1.0-rc.9**.
 
 ## Automated tests
 
@@ -16,7 +14,7 @@ The suite covers playback sequencing, finite repeat, infinite loop, scheduler ji
 
 ## Hardware qualification
 
-All 15 built-in sounds have been approved on passive-buzzer hardware. Active-buzzer playback has also been validated. Before final release, perform a minimal regression on the intended WLED target covering trigger polarity, passive volume, Play/Stop and active/passive operation.
+All 15 built-in sounds have been approved on passive-buzzer hardware. Active-buzzer playback has also been validated. RC9 should receive one final minimal regression on the intended WLED target covering trigger polarity, passive volume, Play/Stop and active/passive operation.
 
 ## API qualification
 
@@ -24,7 +22,7 @@ Verify one-shot playback, `repeat=N`, infinite `loop=1`, Stop, custom tone and b
 
 ## Integration qualification
 
-The final v0.1.0 gate is a real consumer usermod using `WLEDBuzzerService`. The planned iDotMatrix migration is the intended end-to-end consumer test.
+The real consumer gate has passed: iDotMatrix has been migrated to use the standalone Buzzer service. RC9 should receive a minimal iDotMatrix smoke test to confirm the packaged candidate still exposes the service correctly.
 
 See the repository `TESTING.md` for the full command matrix and promotion rule.
 

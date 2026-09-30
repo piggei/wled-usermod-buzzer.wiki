@@ -1,5 +1,3 @@
-# WLED JSON API
-
 Buzzer commands can be included in normal WLED `/json/state` requests under the `buzzer` object.
 
 ## Play once

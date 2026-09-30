@@ -1,5 +1,3 @@
-# Troubleshooting
-
 ## The buzzer does not play
 
 Check:
