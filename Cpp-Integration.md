@@ -72,7 +72,7 @@ This makes the consumer independent of active/passive selection, trigger polarit
 
 ## Optional weak-link consumers
 
-Release 0.1.0 / build rc.9 also exports a small `extern "C"` bridge for consumers that must remain buildable when the Buzzer Usermod is not selected in `custom_usermods`. This avoids including `WLEDBuzzerService.h` from an optional consumer, which can cause PlatformIO Library Dependency Finder to auto-discover and compile a sibling Buzzer repository.
+Release 0.1.0 / build final also exports a small `extern "C"` bridge for consumers that must remain buildable when the Buzzer Usermod is not selected in `custom_usermods`. This avoids including `WLEDBuzzerService.h` from an optional consumer, which can cause PlatformIO Library Dependency Finder to auto-discover and compile a sibling Buzzer repository.
 
 Exported symbols:
 

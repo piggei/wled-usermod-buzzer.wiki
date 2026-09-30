@@ -1,4 +1,4 @@
-The v0.1.0-rc.9 registry exposes these stable IDs:
+The v0.1.0 registry exposes these stable IDs:
 
 | ID | UI label | Intended use |
 |---|---|---|

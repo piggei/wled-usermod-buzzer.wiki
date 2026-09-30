@@ -43,7 +43,7 @@ The project has independent versioning. The current release exposes:
 
 ```text
 BUZZER_VERSION = 0.1.0
-BUZZER_BUILD   = rc.9
+BUZZER_BUILD   = final
 ```
 
 Release archives keep the root directory fixed as `wled-usermod-buzzer/`.

@@ -1,4 +1,4 @@
-The source package `TESTING.md` contains the complete release-validation checklist for **v0.1.0-rc.9**.
+The source package `TESTING.md` contains the complete release-regression checklist for **v0.1.0**.
 
 ## Automated tests
 
