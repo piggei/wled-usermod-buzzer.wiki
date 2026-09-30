@@ -2,19 +2,19 @@
 
 Open **Config -> Usermods -> Buzzer**.
 
-![Buzzer settings](images/wled-buzzer-usermod-gui.png)
+> RC4 UI contract: the real WLED page must show exactly `Enabled:`, `GPIO Pin:`, `Buzzer Type:`, `Trigger level:`, `Volume:`, and `Sound:`. The separator directly under the Buzzer title must be hidden. Selecting **Active** must hide only the passive-only Volume row plus its explanatory text.
 
 ## Enabled
 
 Enables or disables the usermod. Disabling it stops playback and releases its hardware resources.
 
-## GPIO
+## GPIO Pin
 
 The GPIO connected to the buzzer interface.
 
 The usermod requests the pin from WLED `PinManager`. If the pin cannot be allocated, the buzzer remains unavailable rather than silently sharing the pin.
 
-## Buzzer type
+## Buzzer Type
 
 ### Active
 

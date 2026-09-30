@@ -11,6 +11,7 @@
 - [Testing](Testing)
 - [Troubleshooting](Troubleshooting)
 - [Development](Development)
+- [RC4 audit](RC4-Audit)
 - [RC3 audit](RC3-Audit)
 - [RC2 audit](RC2-Audit)
 - [RC1 audit](RC1-Audit)

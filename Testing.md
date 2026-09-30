@@ -1,6 +1,6 @@
 # Testing and release qualification
 
-The source package `TESTING.md` is the canonical detailed checklist for **v0.1.0-rc.3**.
+The source package `TESTING.md` is the canonical detailed checklist for **v0.1.0-rc.4**.
 
 ## Automated regression
 
@@ -45,3 +45,16 @@ Negative numbers, stringified numeric values, repeat outside 1-255, loop+repeat,
 4. Confirm the corrected UI labels appear once each and refresh the screenshot if necessary from the real target.
 
 See [RC3 audit](RC3-Audit) for finding-by-finding disposition.
+
+## RC4 UI regression gate
+
+On the real **Config -> Usermods -> Buzzer** page verify all of the following before promoting RC4:
+
+- labels are exactly `Enabled:`, `GPIO Pin:`, `Buzzer Type:`, `Trigger level:`, `Volume:`, `Sound:`;
+- no duplicate words are visible;
+- the separator immediately below the Buzzer title is hidden;
+- Active hides only Volume plus the explanatory line;
+- Passive restores Volume plus the explanatory line;
+- Sound, Play, Stop, save warning and Show API commands remain visible in both modes.
+
+A new screenshot should be captured only after this gate passes.

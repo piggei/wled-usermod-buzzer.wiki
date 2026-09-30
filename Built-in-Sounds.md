@@ -1,6 +1,6 @@
 # Built-in sounds
 
-The v0.1.0-rc.3 registry exposes these stable IDs:
+The v0.1.0-rc.4 registry exposes these stable IDs:
 
 | ID | UI label | Intended use |
 |---|---|---|
