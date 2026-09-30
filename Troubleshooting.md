@@ -51,4 +51,4 @@ The requested pin could not be allocated through WLED `PinManager`. Choose a fre
 
 ## Playback timing looks irregular
 
-Check **Buzzer timing** in `/json/info`. The preferred source is `esp_timer 2ms`; the info entry also shows last and maximum scheduler lateness. If the state reports `synchronization unavailable`, mutex allocation failed and RC3 intentionally disables playback.
+Check **Buzzer timing** in `/json/info`. The preferred source is `esp_timer 2ms`; the info entry also shows last and maximum scheduler lateness. If the state reports `synchronization unavailable`, mutex allocation failed and playback is intentionally disabled.

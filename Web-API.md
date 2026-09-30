@@ -73,7 +73,7 @@ Example fields include:
 ```json
 {
   "version":"0.1.0",
-  "build":"rc.4",
+  "build":"rc.5",
   "enabled":true,
   "ready":true,
   "playing":false,

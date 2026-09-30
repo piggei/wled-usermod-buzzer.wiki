@@ -1,6 +1,6 @@
 # Built-in sounds
 
-The v0.1.0-rc.4 registry exposes these stable IDs:
+The v0.1.0-rc.5 registry exposes these stable IDs:
 
 | ID | UI label | Intended use |
 |---|---|---|
@@ -40,7 +40,7 @@ notification
 
 The string IDs are the public interface and should remain stable even if a melody is tuned in a later version.
 
-## RC3 validation status
+## Validation status
 
 All built-in sounds have received explicit hardware approval on the passive-buzzer test setup:
 

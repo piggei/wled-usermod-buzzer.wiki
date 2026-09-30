@@ -41,11 +41,11 @@ The usermod intentionally uses the generic out-of-tree usermod owner rather than
 
 ## Versioning
 
-The project has independent versioning. RC3 exposes:
+The project has independent versioning. The current release exposes:
 
 ```text
 BUZZER_VERSION = 0.1.0
-BUZZER_BUILD   = rc.4
+BUZZER_BUILD   = rc.5
 ```
 
 Release archives keep the root directory fixed as `wled-usermod-buzzer/`.

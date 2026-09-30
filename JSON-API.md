@@ -53,7 +53,7 @@ The usermod adds a `buzzer` object to WLED JSON state with fields including:
 
 ## Repeat validation
 
-RC3 applies strict JSON command validation and aligns repeat semantics with the HTTP API:
+The JSON API applies strict command validation and aligns repeat semantics with the HTTP API:
 
 - omitted `repeat` -> normal one-shot playback, or infinite loop when `loop:true`;
 - `repeat` from 1 to 255 -> finite total execution count;

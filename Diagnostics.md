@@ -36,7 +36,7 @@ notes
 frequency
 ```
 
-These fields are captured from one mutex-protected engine snapshot in RC3, avoiding mixed values from different playback instants.
+These fields are captured from one mutex-protected engine snapshot, avoiding mixed values from different playback instants.
 
 ## `/buzzer`
 

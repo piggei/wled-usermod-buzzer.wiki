@@ -1,1 +1,1 @@
-WLED Buzzer Usermod · Documentation baseline v0.1.0-rc.4 · https://github.com/piggei/wled-usermod-buzzer
+WLED Buzzer Usermod · Documentation v0.1.0-rc.5 · https://github.com/piggei/wled-usermod-buzzer

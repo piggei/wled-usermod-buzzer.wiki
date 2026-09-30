@@ -2,7 +2,9 @@
 
 Open **Config -> Usermods -> Buzzer**.
 
-> RC4 UI contract: the real WLED page must show exactly `Enabled:`, `GPIO Pin:`, `Buzzer Type:`, `Trigger level:`, `Volume:`, and `Sound:`. The separator directly under the Buzzer title must be hidden. Selecting **Active** must hide only the passive-only Volume row plus its explanatory text.
+![WLED Buzzer Usermod configuration](images/wled-buzzer-usermod-gui.png)
+
+The page exposes these controls: `Enabled:`, `GPIO Pin:`, `Buzzer Type:`, `Trigger level:`, `Volume:`, and `Sound:`. The passive-only Volume control is hidden when **Active** is selected.
 
 ## Enabled
 
@@ -18,9 +20,7 @@ The usermod requests the pin from WLED `PinManager`. If the pin cannot be alloca
 
 ### Active
 
-An active buzzer contains its own oscillator. The usermod can switch it on and off but cannot choose the acoustic pitch.
-
-Built-in sounds therefore reproduce **rhythm only** on active buzzers.
+An active buzzer contains its own oscillator. The usermod can switch it on and off but cannot choose the acoustic pitch. Built-in sounds therefore reproduce **rhythm only** on active buzzers.
 
 ### Passive
 

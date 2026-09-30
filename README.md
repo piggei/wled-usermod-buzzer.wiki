@@ -1,16 +1,7 @@
-# GitHub Wiki source
+# WLED Buzzer Usermod Wiki
 
-This directory is the GitHub Wiki source set for `piggei/wled-usermod-buzzer`, baseline **v0.1.0-rc.4**.
+This directory is the GitHub Wiki source set for `piggei/wled-usermod-buzzer`, documentation baseline **v0.1.0-rc.5**.
 
-To publish it after enabling the repository Wiki:
+It contains installation, configuration, sound reference, HTTP/JSON API, C++ integration, diagnostics, testing and troubleshooting documentation.
 
-```bash
-git clone https://github.com/piggei/wled-usermod-buzzer.wiki.git
-rsync -a --delete /path/to/this/wiki/ wled-usermod-buzzer.wiki/
-cd wled-usermod-buzzer.wiki
-git add .
-git commit -m "Add v0.1.0-rc.4 wiki"
-git push
-```
-
-If the Wiki repository does not exist yet, create the first Wiki page from GitHub once, then clone the `.wiki.git` repository.
+To publish into the GitHub Wiki repository, copy these files into the checked-out `wled-usermod-buzzer.wiki.git` repository, review the diff, then commit and push.
