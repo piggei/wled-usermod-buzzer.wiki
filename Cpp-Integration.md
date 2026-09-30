@@ -70,3 +70,20 @@ buzzer->currentSoundId();
 Consumer usermods should depend on the **logical service**, not on the hardware implementation. Do not directly drive the buzzer GPIO from a consumer when the Buzzer Usermod owns that pin.
 
 This makes the consumer independent of active/passive selection, trigger polarity, volume, LEDC allocation and future scheduler changes.
+
+
+## Optional weak-link consumers
+
+Release 0.1.0 / build rc.8 also exports a small `extern "C"` bridge for consumers that must remain buildable when the Buzzer Usermod is not selected in `custom_usermods`. This avoids including `WLEDBuzzerService.h` from an optional consumer, which can cause PlatformIO Library Dependency Finder to auto-discover and compile a sibling Buzzer repository.
+
+Exported symbols:
+
+```cpp
+bool wledBuzzerServiceReady();
+bool wledBuzzerServicePlaying();
+bool wledBuzzerServicePlay(const char* soundId, bool loop);
+void wledBuzzerServiceStop();
+const char* wledBuzzerServiceCurrentSoundId();
+```
+
+A consumer may declare these symbols with GCC `__attribute__((weak))`, check that the function pointers are non-null, and remain fully linkable when this Usermod is absent. The existing C++ singleton API remains available for consumers that intentionally make the Buzzer Usermod a hard build dependency.

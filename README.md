@@ -1,6 +1,6 @@
 # WLED Buzzer Usermod Wiki
 
-This directory is the GitHub Wiki source set for `piggei/wled-usermod-buzzer`, documentation baseline **v0.1.0-rc.5**.
+This directory is the GitHub Wiki source set for `piggei/wled-usermod-buzzer`, documentation baseline **v0.1.0-rc.8**.
 
 It contains installation, configuration, sound reference, HTTP/JSON API, C++ integration, diagnostics, testing and troubleshooting documentation.
 
