@@ -1,0 +1,16 @@
+**WLED Buzzer Usermod**
+
+- [Home](Home)
+- [Installation](Installation)
+- [Configuration](Configuration)
+- [Built-in sounds](Built-in-Sounds)
+- [Web API](Web-API)
+- [JSON API](JSON-API)
+- [C++ integration](Cpp-Integration)
+- [Diagnostics](Diagnostics)
+- [Testing](Testing)
+- [Troubleshooting](Troubleshooting)
+- [Development](Development)
+- [RC3 audit](RC3-Audit)
+- [RC2 audit](RC2-Audit)
+- [RC1 audit](RC1-Audit)

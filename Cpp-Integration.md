@@ -1,0 +1,72 @@
+# C++ integration for other usermods
+
+The public header `WLEDBuzzerService.h` lets another WLED usermod request sounds without knowing the buzzer GPIO, polarity, LEDC channel or playback scheduler.
+
+## Obtain the service
+
+```cpp
+#include "WLEDBuzzerService.h"
+
+WLEDBuzzerService* buzzer = WLEDBuzzerService::instance();
+if (buzzer && buzzer->isReady()) {
+  buzzer->play("notification");
+}
+```
+
+Always handle a null pointer or a service that is not ready. The Buzzer Usermod may be absent, disabled, not configured, or unable to allocate its hardware resources.
+
+## Play a built-in sound
+
+```cpp
+buzzer->play("victory");
+```
+
+## Infinite loop
+
+```cpp
+buzzer->play("alarm", true);
+```
+
+Stop later:
+
+```cpp
+buzzer->stop();
+```
+
+## Finite repeat
+
+```cpp
+buzzer->playRepeat("alarm", 3);
+```
+
+The count is the total number of executions.
+
+## Beep and tone
+
+```cpp
+buzzer->beep(150);
+buzzer->beep(150, 2000);
+buzzer->tone(1200, 200);
+```
+
+## Query state
+
+```cpp
+if (buzzer->isPlaying()) {
+  const char* id = buzzer->currentSoundId();
+}
+```
+
+Available query calls include:
+
+```cpp
+buzzer->isReady();
+buzzer->isPlaying();
+buzzer->currentSoundId();
+```
+
+## Integration rule
+
+Consumer usermods should depend on the **logical service**, not on the hardware implementation. Do not directly drive the buzzer GPIO from a consumer when the Buzzer Usermod owns that pin.
+
+This makes the consumer independent of active/passive selection, trigger polarity, volume, LEDC allocation and future scheduler changes.
