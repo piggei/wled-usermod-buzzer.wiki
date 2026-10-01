@@ -72,3 +72,8 @@ Examples:
 ```
 
 The second command is invalid and does not start playback.
+
+
+## Night Mode
+
+Night Mode is a configuration policy rather than a JSON playback command. While the current time is inside the configured quiet interval, JSON playback commands are ignored by the service. `/json/state` exposes `muted`, `nightMode`, `nightFrom`, and `nightTo` so consumers can distinguish hardware readiness from quiet-policy muting.

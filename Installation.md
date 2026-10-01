@@ -56,7 +56,7 @@ See [Configuration](Configuration) for the meaning of each option.
 
 ## Hardware notes
 
-- v0.1.0 targets ESP32-family WLED builds.
+- v0.1.1 currently targets ESP32-family WLED builds.
 - Passive buzzers require a free LEDC resource in addition to the GPIO.
 - GPIO and LEDC resources are allocated through WLED `PinManager`.
 - If the engine mutex cannot be created, playback is disabled rather than using an unsafe asynchronous fallback.

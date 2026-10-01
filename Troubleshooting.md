@@ -50,3 +50,8 @@ The requested pin could not be allocated through WLED `PinManager`. Choose a fre
 ## Playback timing looks irregular
 
 Check **Buzzer timing** in `/json/info`. The preferred source is `esp_timer 2ms`; the info entry also shows last and maximum scheduler lateness. If the state reports `synchronization unavailable`, mutex allocation failed and playback is intentionally disabled.
+
+
+## Buzzer is ready but playback does not start
+
+Check Night Mode. When the current WLED local time is inside the configured quiet interval, the service remains ready but playback requests are intentionally muted. `/buzzer`, `/json/state`, and `/json/info` expose this condition.

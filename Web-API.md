@@ -70,7 +70,7 @@ Example fields include:
 
 ```json
 {
-  "version":"0.1.0",
+  "version":"0.1.1",
   "build":"final",
   "enabled":true,
   "ready":true,
@@ -107,3 +107,8 @@ Status codes:
 ## Network model
 
 The endpoint follows the same trusted-network assumption as the WLED HTTP interface. Do not expose the device directly to untrusted networks solely to reach `/buzzer`.
+
+
+## Night Mode
+
+When Night Mode is currently active, playback commands (`play`, `tone`, and `beep`) return HTTP **423** with `Buzzer muted by night mode.` Stop remains available. A plain status request reports `nightMode`, `nightFrom`, `nightTo`, and `muted`.

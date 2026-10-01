@@ -1,4 +1,4 @@
-The source package `TESTING.md` contains the complete release-regression checklist for **v0.1.0**.
+The source package `TESTING.md` contains the complete regression checklist for **v0.1.1**.
 
 ## Automated tests
 
@@ -8,27 +8,24 @@ Run:
 ./run_host_tests.sh
 ```
 
-The suite covers playback sequencing, finite repeat, infinite loop, scheduler jitter, custom tone behavior, strict HTTP-input parsing and the exact 15-sound registry.
+The suite covers the existing playback engine and sound registry plus Night Mode `HH:MM` parsing, same-day intervals, overnight intervals, equal-boundary full-day mute semantics, and the complete optional C bridge.
 
-`tests/test_static.py` is also designed to run independently of the current working directory.
+## Night Mode qualification
 
-## Hardware qualification
+Already verified on hardware in pre-RC Night Mode testing:
 
-All 15 built-in sounds have been approved on passive-buzzer hardware. Active-buzzer playback has also been validated. RC9 should receive one final minimal regression on the intended WLED target covering trigger polarity, passive volume, Play/Stop and active/passive operation.
+- disabling Night Mode immediately restores playback while inside the configured quiet interval;
+- re-enabling Night Mode immediately mutes playback again;
+- Night Mode configuration persists across application/device reset.
 
-## API qualification
+Validate both a same-day interval and an interval that crosses midnight. Confirm that `From`/`To` are hidden while Night Mode is disabled, that all playback paths are blocked while muted, that an already-running sound is stopped when the interval begins, and that playback remains available if WLED has no valid local time yet.
 
-Verify one-shot playback, `repeat=N`, infinite `loop=1`, Stop, custom tone and beep. Negative tests must reject malformed, signed or out-of-range numeric values and ambiguous multi-command requests.
+## Bridge qualification
 
-## Integration qualification
+The optional bridge now includes `playRepeat`, `beep`, and `tone` in addition to the v0.1.0 operations. Repeat a minimal iDotMatrix consumer smoke test after compiling the development build.
 
-The real consumer gate has passed: iDotMatrix has been migrated to use the standalone Buzzer service. RC9 should receive a minimal iDotMatrix smoke test to confirm the packaged candidate still exposes the service correctly.
+## Stable-baseline regression
 
-See the repository `TESTING.md` for the full command matrix and promotion rule.
+All 15 built-in sounds, active/passive playback, repeat/loop behavior and the existing UI remain inherited from v0.1.0 and should receive a short smoke test only. Do not retune qualified sounds unless a genuine regression is found.
 
-
-RC6 additionally verifies the optional weak-link C bridge used by consumers that must compile without the Buzzer Usermod.
-
-## RC8 focused regression
-
-Verify representative short and long sounds once and in repeat/loop mode. One-shot playback must preserve the validated audible sequence, while repeated playback must insert a clear silent separation between complete executions. Check at least `beep`, `triple_beep`, `victory`, and `alarm`. No note frequency, note duration, or internal-note gap is retuned in RC8.
+See repository `TESTING.md` for the full matrix.

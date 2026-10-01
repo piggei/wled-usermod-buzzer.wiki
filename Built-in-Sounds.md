@@ -1,4 +1,4 @@
-The v0.1.0 registry exposes these stable IDs:
+v0.1.1 retains the qualified v0.1.0 registry with these stable IDs:
 
 | ID | UI label | Intended use |
 |---|---|---|

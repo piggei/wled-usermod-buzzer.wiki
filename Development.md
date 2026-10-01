@@ -3,6 +3,7 @@
 ```text
 BuzzerEngine.*          non-blocking playback engine
 BuzzerSounds.*          built-in sound registry
+BuzzerSchedule.h         host-testable Night Mode time/interval logic
 WLEDBuzzerService.*     public C++ service interface + optional C bridge
 usermod_buzzer.cpp      WLED integration, hardware backend, config and APIs
 tests/                  host/static regression tests
@@ -42,7 +43,7 @@ The usermod intentionally uses the generic out-of-tree usermod owner rather than
 The project has independent versioning. The current release exposes:
 
 ```text
-BUZZER_VERSION = 0.1.0
+BUZZER_VERSION = 0.1.1
 BUZZER_BUILD   = final
 ```
 

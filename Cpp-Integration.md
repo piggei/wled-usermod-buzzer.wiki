@@ -72,7 +72,7 @@ This makes the consumer independent of active/passive selection, trigger polarit
 
 ## Optional weak-link consumers
 
-Release 0.1.0 / build final also exports a small `extern "C"` bridge for consumers that must remain buildable when the Buzzer Usermod is not selected in `custom_usermods`. This avoids including `WLEDBuzzerService.h` from an optional consumer, which can cause PlatformIO Library Dependency Finder to auto-discover and compile a sibling Buzzer repository.
+v0.1.1 exports a complete `extern "C"` bridge for consumers that must remain buildable when the Buzzer Usermod is not selected in `custom_usermods`. This avoids including `WLEDBuzzerService.h` from an optional consumer, which can cause PlatformIO Library Dependency Finder to auto-discover and compile a sibling Buzzer repository.
 
 Exported symbols:
 
@@ -80,10 +80,13 @@ Exported symbols:
 bool wledBuzzerServiceReady();
 bool wledBuzzerServicePlaying();
 bool wledBuzzerServicePlay(const char* soundId, bool loop);
+bool wledBuzzerServicePlayRepeat(const char* soundId, uint16_t repeatCount);
+bool wledBuzzerServiceBeep(uint16_t durationMs, uint16_t frequencyHz);
+bool wledBuzzerServiceTone(uint16_t frequencyHz, uint16_t durationMs);
 void wledBuzzerServiceStop();
 const char* wledBuzzerServiceCurrentSoundId();
 ```
 
 A consumer may declare these symbols with GCC `__attribute__((weak))`, check that the function pointers are non-null, and remain fully linkable when this Usermod is absent. The existing C++ singleton API remains available for consumers that intentionally make the Buzzer Usermod a hard build dependency.
 
-This optional-consumer path has been validated with the real iDotMatrix Usermod integration.
+This optional-consumer path has been validated with the real iDotMatrix Usermod integration. Playback requests return `false` while Night Mode is actively muting the buzzer; `Ready` still represents service/hardware readiness rather than the quiet-policy state.

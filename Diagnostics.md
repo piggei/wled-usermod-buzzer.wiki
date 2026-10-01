@@ -5,7 +5,8 @@ The usermod exposes diagnostics through WLED JSON and through its direct status 
 The WLED info response includes usermod entries for:
 
 - version and build;
-- disabled / GPIO not configured / synchronization unavailable / GPIO unavailable / not ready / idle / playing state;
+- disabled / GPIO not configured / synchronization unavailable / GPIO unavailable / not ready / muted by night mode / idle / playing state;
+- Night Mode interval and whether it is disabled, active, muted, or waiting for valid WLED time;
 - current sound while playing;
 - timing source;
 - last scheduler lateness;
@@ -25,6 +26,10 @@ The `buzzer` state object includes:
 
 ```text
 ready
+muted
+nightMode
+nightFrom
+nightTo
 playing
 sound
 loop
@@ -38,7 +43,7 @@ These fields are captured from one mutex-protected engine snapshot, avoiding mix
 
 ## `/buzzer`
 
-A plain GET with no command parameters returns a compact usermod-specific status object with version/build and playback state.
+A plain GET with no command parameters returns a compact usermod-specific status object with version/build, playback state, Night Mode configuration and current `muted` state.
 
 ## Timing interpretation
 
