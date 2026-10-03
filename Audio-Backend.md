@@ -4,7 +4,7 @@ The feature is **compile-time optional**. It is not present in normal active/pas
 
 ## First supported profile
 
-`v0.2.0-rc.1` targets the **Waveshare ESP32-S3 RGB Matrix** profile found in the manufacturer's `ESP32-S3-RGB-Matrix` example package.
+`v0.2.0` targets the **Waveshare ESP32-S3 RGB Matrix** profile found in the manufacturer's `ESP32-S3-RGB-Matrix` example package.
 
 The documented board wiring is:
 
@@ -83,7 +83,7 @@ The samples are stored as 16 kHz mono / 16-bit PCM in flash and resampled by the
 
 ## Per-sound backend capabilities
 
-Sound definitions declare the backends they support. The original 15 common sounds remain available everywhere. v0.2.0-rc.1 includes three PCM-only entries (`imperial_march`, `trumpet`, `wakeup`) marked `Audio` only. They are omitted from non-audio/no-samples firmware and are filtered out of the Sound dropdown when Active or Passive is selected.
+Sound definitions declare the backends they support. The original 15 common sounds remain available everywhere. v0.2.0 includes three PCM-only entries (`imperial_march`, `trumpet`, `wakeup`) marked `Audio` only. They are omitted from non-audio/no-samples firmware and are filtered out of the Sound dropdown when Active or Passive is selected.
 
 This allows the audio library to grow independently without adding meaningless entries or sample payloads to C3/Active/Passive builds.
 
@@ -108,7 +108,7 @@ Check for conflicts with other firmware components using:
 
 ## Hardware qualification
 
-The RC1 hardware qualification covers:
+The v0.2.0 hardware qualification covers:
 
 1. firmware compilation and boot with the Waveshare profile;
 2. Audio appearing in the Buzzer Type dropdown;
@@ -131,7 +131,7 @@ The backend now waits until the I2S producer has successfully written a DMA buff
 
 The shared-clock fix originally left poor speaker quality and visibly jerky AudioReactive bars. The qualified fix preserved the clock topology and increased the producer block from 128 to 256 stereo frames and TX DMA depth from 4 to 8 descriptors. This gives about 92.9 ms of buffered coverage at 22.05 kHz shared mode and about 42.7 ms at 48 kHz standalone mode.
 
-Real-hardware qualification then showed smooth speaker playback and smooth AudioReactive bars. A captured shared-mode run exceeded 20,000 writes with `err=0`, `short=0`, `late=0`, `maxWrite` about 12.9 ms and `maxGap` about 13.0 ms. AudioReactive OFF -> ON -> OFF transitions also passed. The producer remains priority 1 and unpinned; v0.2.0-rc.1 keeps this qualified runtime and telemetry unchanged.
+Real-hardware qualification then showed smooth speaker playback and smooth AudioReactive bars. A captured shared-mode run exceeded 20,000 writes with `err=0`, `short=0`, `late=0`, `maxWrite` about 12.9 ms and `maxGap` about 13.0 ms. AudioReactive OFF -> ON -> OFF transitions also passed. The producer remains priority 1 and unpinned; v0.2.0 keeps this qualified runtime and telemetry unchanged.
 
 ## AudioReactive shared-I2S mode (Waveshare)
 

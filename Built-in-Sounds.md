@@ -1,4 +1,4 @@
-v0.2.0-rc.1 retains the qualified v0.1.1 sound IDs and presents them alphabetically in the configuration UI.
+v0.2.0 retains the qualified v0.1.1 sound IDs and presents them alphabetically in the configuration UI.
 
 | ID | UI label | Intended use | Backends |
 |---|---|---|---|
@@ -92,6 +92,6 @@ The current inter-execution gaps are:
 
 Audio-only proxy timing uses a 300 ms inter-execution gap for `imperial_march`, `trumpet`, and `wakeup`. The `victory` PCM proxy preserves the existing 100 ms final gap.
 
-## RC1 audio level adjustment
+## v0.2.0 audio level adjustment
 
 The `victory` PCM sample is attenuated to 35% of its original amplitude (about -9.1 dB) for closer perceived-level matching with the other bundled audio cues. The Active/Passive fallback melody is unchanged.

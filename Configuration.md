@@ -28,7 +28,7 @@ A passive buzzer is driven by ESP32 LEDC. The usermod controls both pitch and ti
 
 ### Audio (I2S)
 
-Visible only when an audio profile is enabled at compile time. In v0.2.0-rc.1 this backend uses embedded PCM samples for `alarm`, `attention`, `connect`, `disconnect`, `error`, `fail`, `imperial_march`, `notification`, `star_wars`, `success`, `trumpet`, `victory`, `wakeup`, `warning`, and `yankee_doodle`; `beep`, `double_beep`, and `triple_beep` remain synthesized tones. The initial profile targets the Waveshare ESP32-S3 RGB Matrix. `Buzzer Type` appears before GPIO Pin. When `Audio (I2S)` is selected, `GPIO Pin` and `Trigger level` are hidden because the board profile uses fixed pins. Volume is an integer 0-100 control and uses the ES8311 DAC volume register. See [I2S audio backend](Audio-Backend).
+Visible only when an audio profile is enabled at compile time. In v0.2.0 this backend uses embedded PCM samples for `alarm`, `attention`, `connect`, `disconnect`, `error`, `fail`, `imperial_march`, `notification`, `star_wars`, `success`, `trumpet`, `victory`, `wakeup`, `warning`, and `yankee_doodle`; `beep`, `double_beep`, and `triple_beep` remain synthesized tones. The initial profile targets the Waveshare ESP32-S3 RGB Matrix. `Buzzer Type` appears before GPIO Pin. When `Audio (I2S)` is selected, `GPIO Pin` and `Trigger level` are hidden because the board profile uses fixed pins. Volume is an integer 0-100 control and uses the ES8311 DAC volume register. See [I2S audio backend](Audio-Backend).
 
 ## Trigger level
 

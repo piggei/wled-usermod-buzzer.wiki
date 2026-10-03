@@ -43,7 +43,7 @@ On the tested Waveshare + WLED 17.0.0-devV5 setup, dev-b012 qualified the clock-
 - Buzzer audio playback works;
 - Buzzer does not intentionally reconfigure the I2S0 RX path.
 
-dev-b014 then increased TX buffering to 8x256 without changing the clock topology. Real-hardware testing showed smooth speaker playback and smooth AudioReactive bars, with more than 20,000 captured writes, `err=0`, `short=0`, `late=0`, and `maxGap` about 13 ms against about 92.9 ms of DMA coverage. Runtime AudioReactive OFF -> ON -> OFF transitions also passed. The topology and current buffering/scheduling behavior are therefore the v0.2.0 release-candidate non-regression baseline.
+dev-b014 then increased TX buffering to 8x256 without changing the clock topology. Real-hardware testing showed smooth speaker playback and smooth AudioReactive bars, with more than 20,000 captured writes, `err=0`, `short=0`, `late=0`, and `maxGap` about 13 ms against about 92.9 ms of DMA coverage. Runtime AudioReactive OFF -> ON -> OFF transitions also passed. The topology and current buffering/scheduling behavior are therefore the v0.2.0 stable non-regression baseline.
 
 ## Mode transitions
 
@@ -59,7 +59,7 @@ A ready shared backend reports a line similar to:
 shared-I2S | TX I2S1 slave | rate 22050 Hz | ... | clock tap GPIO-matrix + input-enable | RX I2S0 untouched
 ```
 
-`/json/state` also reports `audioMode`, `audioRate`, and `audioBits`. The qualified `/json/info` telemetry reports `DMA 8x256`, DMA coverage, write/error/short-write counters, maximum write duration, maximum producer gap, late-write count, core distribution, and minimum free producer-task stack. v0.2.0-rc.1 keeps this runtime unchanged.
+`/json/state` also reports `audioMode`, `audioRate`, and `audioBits`. The qualified `/json/info` telemetry reports `DMA 8x256`, DMA coverage, write/error/short-write counters, maximum write duration, maximum producer gap, late-write count, core distribution, and minimum free producer-task stack. v0.2.0 keeps this runtime unchanged.
 
 Useful initialization errors include:
 

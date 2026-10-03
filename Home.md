@@ -1,6 +1,6 @@
 **WLED Buzzer Usermod** is a standalone sound service for WLED on ESP32-family targets. It supports active and passive buzzers, built-in melodies and notification sounds, direct Web/HTTP control, WLED JSON commands, and a small C++ service API that other usermods can call.
 
-> Current documentation baseline: **v0.2.0-rc.1**
+> Current documentation baseline: **v0.2.0**
 > Previous stable release: **v0.1.1**. v0.2.0 adds an optional compile-time I2S/ES8311 audio backend while preserving the qualified active/passive behavior.
 
 
@@ -47,7 +47,7 @@ The usermod owns buzzer hardware, playback timing and sound definitions. Other c
 This separation allows display, gesture, sensor and automation usermods to use sound without duplicating buzzer hardware code.
 
 
-The v0.2.0 release candidate includes a hardware-qualified shared-clock and real-time streaming path on the Waveshare profile: AudioReactive remains I2S0 clock master/RX while Buzzer uses I2S1 as TX slave on the same BCLK/LRCK bus. The qualified 8x256 TX buffering keeps speaker audio and AudioReactive effects smooth, and the expanded sound catalog is included in RC1.
+The v0.2.0 stable release includes a hardware-qualified shared-clock and real-time streaming path on the Waveshare profile: AudioReactive remains I2S0 clock master/RX while Buzzer uses I2S1 as TX slave on the same BCLK/LRCK bus. The qualified 8x256 TX buffering keeps speaker audio and AudioReactive effects smooth, and the expanded sound catalog is included in v0.2.0.
 
 ## Shared-I2S clock sensing
 

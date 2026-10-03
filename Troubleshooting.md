@@ -87,4 +87,4 @@ This is intentionally a Buzzer-side change only. AudioReactive/I2S0 remains the 
 
 ## Speaker audio and AudioReactive bars are both jerky
 
-This symptom was resolved by the qualified 8x256 TX buffering change and the same runtime is retained in v0.2.0-rc.1. Confirm `/json/info` still reports `DMA 8x256`, then inspect `maxWrite`, `maxGap`, `late`, `err`, and `short`. On the qualified hardware run `err`, `short`, and `late` remained zero and `maxGap` was about 13 ms against about 92.9 ms of DMA coverage. If stutter returns, treat it as a regression before changing priority or affinity.
+This symptom was resolved by the qualified 8x256 TX buffering change and the same runtime is retained in v0.2.0. Confirm `/json/info` still reports `DMA 8x256`, then inspect `maxWrite`, `maxGap`, `late`, `err`, and `short`. On the qualified hardware run `err`, `short`, and `late` remained zero and `maxGap` was about 13 ms against about 92.9 ms of DMA coverage. If stutter returns, treat it as a regression before changing priority or affinity.

@@ -57,7 +57,7 @@ See [Configuration](Configuration) for the meaning of each option.
 ## Hardware notes
 
 - v0.1.1 remains the stable active/passive baseline.
-- v0.2.0-rc.1 adds optional audio support only when explicitly enabled at compile time.
+- v0.2.0 adds optional audio support only when explicitly enabled at compile time.
 - Passive buzzers require a free LEDC resource in addition to the GPIO.
 - GPIO and LEDC resources are allocated through WLED `PinManager`.
 - If the engine mutex cannot be created, playback is disabled rather than using an unsafe asynchronous fallback.

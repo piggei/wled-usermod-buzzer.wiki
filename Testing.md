@@ -1,4 +1,4 @@
-The source package `TESTING.md` contains the complete regression checklist for **v0.2.0-rc.1** and the inherited v0.1.1 stable baseline.
+The source package `TESTING.md` contains the complete regression checklist for **v0.2.0** and the inherited v0.1.1 stable baseline.
 
 ## Automated tests
 
@@ -22,7 +22,7 @@ Validate both a same-day interval and an interval that crosses midnight. Confirm
 
 ## Bridge qualification
 
-The optional bridge now includes `playRepeat`, `beep`, and `tone` in addition to the v0.1.0 operations. A real iDotMatrix consumer smoke test has passed on the RC1 baseline.
+The optional bridge now includes `playRepeat`, `beep`, and `tone` in addition to the v0.1.0 operations. A real iDotMatrix consumer smoke test has passed on the v0.2.0 release baseline.
 
 ## Stable-baseline regression
 
@@ -37,7 +37,7 @@ For `WLED_BUZZER_AUDIO_WAVESHARE_S3_MATRIX`, verify Audio appears as a third Buz
 
 The current build has sample playback for `fail`, `star_wars`, `alarm`, `connect`, `disconnect`, `notification`, `yankee_doodle`, `success`, `warning`, `attention`, `error`, `victory`, `imperial_march`, `trumpet`, and `wakeup`. Verify those IDs use `source: sample`; verify the three Audio-only IDs appear only on Audio; and verify `WLED_BUZZER_DISABLE_AUDIO_SAMPLES` removes those three IDs while `victory` falls back to tone synthesis.
 
-The release-candidate baseline is hardware-qualified for smooth speaker/AudioReactive output, zero observed write/short/late errors in the captured run, clean AudioReactive OFF -> ON -> OFF transitions, cold-boot saved volume, backend switching, Web API control, iDotMatrix consumer playback, expanded sample playback, and an ESP32-C3 build where the Audio-only IDs are absent.
+The v0.2.0 stable baseline is hardware-qualified for smooth speaker/AudioReactive output, zero observed write/short/late errors in the captured run, clean AudioReactive OFF -> ON -> OFF transitions, cold-boot saved volume, backend switching, Web API control, iDotMatrix consumer playback, expanded sample playback, and an ESP32-C3 build where the Audio-only IDs are absent.
 
 
 ## AudioReactive coexistence
