@@ -3,6 +3,8 @@
 - [Home](Home)
 - [Installation](Installation)
 - [Configuration](Configuration)
+- [I2S audio backend](Audio-Backend)
+- [Shared I2S + AudioReactive](Shared-I2S-AudioReactive)
 - [Built-in sounds](Built-in-Sounds)
 - [Web API](Web-API)
 - [JSON API](JSON-API)
@@ -10,4 +12,3 @@
 - [Diagnostics](Diagnostics)
 - [Testing](Testing)
 - [Troubleshooting](Troubleshooting)
-- [Development](Development)

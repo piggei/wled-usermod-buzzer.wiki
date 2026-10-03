@@ -1,5 +1,5 @@
-This directory is the GitHub Wiki source set for `piggei/wled-usermod-buzzer`, documentation baseline **v0.1.1**.
+This directory is the GitHub Wiki source set for `piggei/wled-usermod-buzzer`, documentation baseline **v0.2.0-rc.1**.
 
-It documents the v0.1.1 stable release, including Night Mode and the complete optional C bridge, while retaining the qualified v0.1.0 sound and playback baseline.
+It documents the v0.2.0 release candidate with optional I2S/ES8311 audio support while preserving the qualified active/passive behavior.
 
 To publish into the GitHub Wiki repository, copy these files into the checked-out `wled-usermod-buzzer.wiki.git` repository, review the diff, then commit and push.

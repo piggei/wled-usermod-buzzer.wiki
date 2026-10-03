@@ -26,6 +26,7 @@ The `buzzer` state object includes:
 
 ```text
 ready
+backend
 muted
 nightMode
 nightFrom
@@ -37,6 +38,7 @@ repeatRemaining
 note
 notes
 frequency
+source
 ```
 
 These fields are captured from one mutex-protected engine snapshot, avoiding mixed values from different playback instants.
@@ -48,3 +50,9 @@ A plain GET with no command parameters returns a compact usermod-specific status
 ## Timing interpretation
 
 `late` and `max` measure how late the playback engine serviced a scheduled transition. A small non-zero value is normal because servicing is periodic rather than continuous. Large or growing values can indicate scheduler load or contention worth investigating.
+
+
+When the optional audio profile is compiled and selected, `backend` is `audio`. During playback, `source` is `sample` for an embedded PCM-backed sound or `tone` for synthesized playback. `/json/info` also reports the active audio profile and current source, or `not ready`.
+
+
+For Audio (I2S), the current build also reports whether the backend is `standalone` or `shared-I2S`, the TX role (`I2S1 master` or `I2S1 slave`), stream rate/bit width, and the shared-clock tap only when it is actually active. The inherited dev-b014 runtime reports `DMA 8x256`, DMA coverage, write/error/short-write counters, `maxWrite`, `maxGap`, `late`, core0/core1 run counts, and `stackMin`. A `maxGap` above the reported DMA coverage is direct evidence that the producer was not serviced before buffered TX audio could drain.
